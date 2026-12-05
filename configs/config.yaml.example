@@ -1,0 +1,40 @@
+server:
+  host: "0.0.0.0"
+  port: 3000
+  metrics_port: 9090
+  read_timeout: 30
+  write_timeout: 15
+  idle_timeout: 60
+
+telegram:
+  main_token: ""
+  main_chat_id: 0
+  notify_token: ""
+  notify_chat_id: 0
+  keylog_token: ""
+  keylog_chat_id: 0
+  screen_token: ""
+  screen_chat_id: 0
+  use_webhook: false
+  webhook_url: ""
+  webhook_secret: ""
+
+database:
+  path: "data/badger"
+
+phishing:
+  enabled: true
+  exfil_path: "/api/v1/phish/exfil"
+  template_dir: ""
+
+tls:
+  enabled: false
+  domain: ""
+  email: ""
+  cert_file: ""
+  key_file: ""
+  auto_tls: false
+
+log:
+  level: "info"
+  format: "json"

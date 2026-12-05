@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  c2server:
+    build: .
+    ports:
+      - "3000:3000"
+      - "9090:9090"
+    volumes:
+      - ./configs:/configs:ro
+      - ./data:/data
+    environment:
+      - CONFIG_PATH=/configs/config.yaml
+      - SECRETS_PATH=/configs/secrets.yaml.age
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.52
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+
+  grafana:
+    image: grafana/grafana:11.0
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./monitoring/grafana:/etc/grafana/provisioning:ro
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
