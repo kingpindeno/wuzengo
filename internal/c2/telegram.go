@@ -23,6 +23,22 @@ type TelegramBot struct {
 	mu       sync.Mutex
 }
 
+// BotInterface defines the interface for Telegram bot operations.
+// This allows mocking in tests.
+type BotInterface interface {
+	StartPolling(ctx context.Context) error
+	SendToMainGroup(text string) error
+	SendLocation(chatID int64, lat, lon float64) error
+	SendPhoto(chatID int64, photo []byte) error
+	CreateForumTopic(name string) (int, error)
+	Config() *config.TelegramConfig
+}
+
+// Config returns the Telegram config.
+func (tb *TelegramBot) Config() *config.TelegramConfig {
+	return tb.config
+}
+
 // NewTelegramBot creates a new TelegramBot instance.
 func NewTelegramBot(cfg *config.TelegramConfig, reg Registry) (*TelegramBot, error) {
 	bot, err := tgbotapi.NewBotAPI(cfg.MainToken)
