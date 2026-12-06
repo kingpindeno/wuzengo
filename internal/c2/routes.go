@@ -3,17 +3,21 @@ package c2
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"wuzengo/internal/c2/dashboard"
 )
 
 // setupRoutes registers all HTTP routes for the C2 server.
 func (s *Server) setupRoutes() {
 	// Legacy endpoints (compat with Node.js server)
-	s.router.GET("/", s.handleDashboardIndex)
+	s.router.GET("/", dashboard.HandleDashboardIndex(s.registry))
 	s.router.GET("/call", s.handleLegacyPoll)
 	s.router.POST("/call", s.handleLegacyExfil)
 	s.router.POST("/send", s.handleLegacyDashboardCommand)
 	s.router.GET("/vnc", s.handleLegacyVNCSSE)
 	s.router.POST("/vnc", s.handleLegacyVNCFrame)
+
+	// Dashboard assets
+	s.router.GET("/assets/*filepath", dashboard.HandleDashboardAssets())
 
 	// New API v1 endpoints
 	v1 := s.router.Group("/api/v1")

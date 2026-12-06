@@ -477,20 +477,6 @@ func (s *Server) handleHealth(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"status": "ok"})
 }
 
-// handleDashboardIndex handles GET / - legacy dashboard.
-func (s *Server) handleDashboardIndex(c *gin.Context) {
-	devices, err := s.registry.ListDevices(c.Request.Context())
-	if err != nil {
-		log.Error().Err(err).Msg("failed to list devices")
-		devices = []*models.Device{}
-	}
-
-	c.HTML(http.StatusOK, "dashboard.tmpl", gin.H{
-		"devices": devices,
-		"title":   "WUZEN PRO Dashboard",
-	})
-}
-
 // --- Helper functions ---
 
 func (s *Server) handleAgentRegistration(c *gin.Context, exfil *models.ExfilData) {
