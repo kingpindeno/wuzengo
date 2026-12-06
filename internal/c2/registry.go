@@ -3,6 +3,7 @@ package c2
 import (
 	"context"
 	"encoding/binary"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"sync"
@@ -42,6 +43,9 @@ type Registry interface {
 	GetPendingCommand(ctx context.Context, deviceID string) (*models.Command, error)
 	MarkCommandDelivered(ctx context.Context, commandID string) error
 	CleanupExpiredCommands(ctx context.Context) error
+
+	// Phishing
+	StorePhishExfil(ctx context.Context, exfil *models.PhishExfil) error
 
 	// Stats
 	GetStats(ctx context.Context) (map[string]int, error)
@@ -400,9 +404,9 @@ func (r *badgerRegistry) CleanupExpiredCommands(ctx context.Context) error {
 
 func (r *badgerRegistry) GetStats(ctx context.Context) (map[string]int, error) {
 	stats := map[string]int{
-		"devices":         0,
-		"commands_total":  0,
-		"commands_pending": 0,
+		"devices":            0,
+		"commands_total":     0,
+		"commands_pending":   0,
 		"commands_delivered": 0,
 	}
 
@@ -440,6 +444,19 @@ func (r *badgerRegistry) GetStats(ctx context.Context) (map[string]int, error) {
 	})
 
 	return stats, err
+}
+
+// StorePhishExfil stores a phishing exfiltration record in BadgerDB.
+// Key format: phish:<timestamp>:<target>
+func (r *badgerRegistry) StorePhishExfil(ctx context.Context, exfil *models.PhishExfil) error {
+	key := fmt.Sprintf("phish:%d:%s", exfil.Timestamp, exfil.Target)
+	data, err := json.Marshal(exfil)
+	if err != nil {
+		return fmt.Errorf("marshal phish exfil: %w", err)
+	}
+	return r.db.Update(func(txn *badger.Txn) error {
+		return txn.Set([]byte(key), data)
+	})
 }
 
 func (r *badgerRegistry) Close() error {
