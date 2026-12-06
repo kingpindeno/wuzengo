@@ -1,0 +1,2 @@
+# Runtime Badger database (large, machine-local state)
+data/badger/
