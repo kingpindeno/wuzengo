@@ -1,0 +1,53 @@
+version: 2
+project_name: wuzengo
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: c2server
+    main: ./cmd/c2server
+    binary: wuzengo-c2server
+    ldflags: -s -w -X main.version={{.Version}} -X main.commit={{.Commit}}
+    goos: [linux, windows, darwin]
+    goarch: [amd64, arm64]
+    env:
+      - CGO_ENABLED=0
+
+  - id: config-wizard
+    main: ./cmd/config-wizard
+    binary: wuzengo-config-wizard
+    ldflags: -s -w -X main.version={{.Version}} -X main.commit={{.Commit}}
+    goos: [linux, windows, darwin]
+    goarch: [amd64, arm64]
+    env:
+      - CGO_ENABLED=0
+
+  - id: phishgen
+    main: ./cmd/phishgen
+    binary: wuzengo-phishgen
+    ldflags: -s -w -X main.version={{.Version}} -X main.commit={{.Commit}}
+    goos: [linux, windows, darwin]
+    goarch: [amd64, arm64]
+    env:
+      - CGO_ENABLED=0
+
+archives:
+  - format: tar.gz
+    name_template: "{{.ProjectName}}-{{.Version}}-{{.Os}}-{{.Arch}}"
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: "{{.ProjectName}}-{{.Version}}-checksums.txt"
+
+snapshot:
+  version_template: "{{.Version}}-next"
+
+release:
+  github:
+    owner: your-org
+    name: wuzengo
+  draft: true

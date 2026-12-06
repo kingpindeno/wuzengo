@@ -17,10 +17,10 @@ func TestLoadConfig_Success(t *testing.T) {
 	// Create secrets and encrypt them
 	secrets := &Secrets{
 		Telegram: TelegramSecrets{
-			MainToken:    "123456789:test_token",
-			NotifyToken:  "987654321:test_token",
-			KeylogToken:  "111222333:test_token",
-			ScreenToken:  "444555666:test_token",
+			MainToken:   "123456789:test_token",
+			NotifyToken: "987654321:test_token",
+			KeylogToken: "111222333:test_token",
+			ScreenToken: "444555666:test_token",
 		},
 	}
 
@@ -73,7 +73,7 @@ log:
   format: "json"
 `
 
-	require.NoError(t, os.WriteFile(configPath, []byte(configYAML), 0644))
+	require.NoError(t, os.WriteFile(configPath, []byte(configYAML), 0o644))
 
 	cfg, err := LoadConfig(configPath)
 	require.NoError(t, err)
@@ -105,10 +105,10 @@ func TestLoadConfig_Validation(t *testing.T) {
 
 	secrets := &Secrets{
 		Telegram: TelegramSecrets{
-			MainToken:    "test",
-			NotifyToken:  "test",
-			KeylogToken:  "test",
-			ScreenToken:  "test",
+			MainToken:   "test",
+			NotifyToken: "test",
+			KeylogToken: "test",
+			ScreenToken: "test",
 		},
 	}
 
@@ -298,7 +298,7 @@ log:
 		t.Run(tt.name, func(t *testing.T) {
 			tmpDir := t.TempDir()
 			configPath := tmpDir + "/config.yaml"
-			require.NoError(t, os.WriteFile(configPath, []byte(tt.configYAML), 0644))
+			require.NoError(t, os.WriteFile(configPath, []byte(tt.configYAML), 0o644))
 
 			_, err := LoadConfig(configPath)
 			if tt.expectError {
@@ -318,10 +318,10 @@ func TestDecryptSecrets(t *testing.T) {
 	// Create secrets and encrypt them
 	secrets := &Secrets{
 		Telegram: TelegramSecrets{
-			MainToken:    "123456789:test_token",
-			NotifyToken:  "987654321:test_token",
-			KeylogToken:  "111222333:test_token",
-			ScreenToken:  "444555666:test_token",
+			MainToken:   "123456789:test_token",
+			NotifyToken: "987654321:test_token",
+			KeylogToken: "111222333:test_token",
+			ScreenToken: "444555666:test_token",
 		},
 	}
 
@@ -369,10 +369,10 @@ func TestEncryptSecrets(t *testing.T) {
 
 	secrets := &Secrets{
 		Telegram: TelegramSecrets{
-			MainToken:    "test_token",
-			NotifyToken:  "test_token",
-			KeylogToken:  "test_token",
-			ScreenToken:  "test_token",
+			MainToken:   "test_token",
+			NotifyToken: "test_token",
+			KeylogToken: "test_token",
+			ScreenToken: "test_token",
 		},
 	}
 

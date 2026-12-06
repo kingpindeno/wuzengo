@@ -12,9 +12,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var (
-	outputDir string
-)
+var outputDir string
 
 var rootCmd = &cobra.Command{
 	Use:   "config-wizard",
@@ -113,23 +111,23 @@ type PhishingModel struct {
 
 // TLSModel holds TLS configuration
 type TLSModel struct {
-	enabled   bool
-	domain    string
-	email     string
-	certFile  string
-	keyFile   string
-	autoTLS   bool
+	enabled    bool
+	domain     string
+	email      string
+	certFile   string
+	keyFile    string
+	autoTLS    bool
 	focusIndex int
-	inputs    []*InputField
+	inputs     []*InputField
 }
 
 // AgeKeyModel holds age key generation state
 type AgeKeyModel struct {
-	identity     string
-	recipient    string
-	generated    bool
-	focusIndex   int
-	inputs       []*InputField
+	identity   string
+	recipient  string
+	generated  bool
+	focusIndex int
+	inputs     []*InputField
 }
 
 // InputField represents a single input field
@@ -486,7 +484,6 @@ func (m Model) updatePhishing(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 	}
 	return m, nil
-
 }
 
 func (m Model) viewPhishing() string {
@@ -772,7 +769,7 @@ func (m Model) saveConfig() (tea.Model, tea.Cmd) {
 	}
 
 	// Ensure output directory exists
-	if err := os.MkdirAll(outputDir, 0755); err != nil {
+	if err := os.MkdirAll(outputDir, 0o755); err != nil {
 		m.err = fmt.Errorf("create output dir: %w", err)
 		return m, nil
 	}
@@ -912,5 +909,5 @@ func writeConfigYAML(cfg *config.Config, path string) error {
 	b.WriteString(fmt.Sprintf("  level: \"%s\"\n", cfg.Log.Level))
 	b.WriteString(fmt.Sprintf("  format: \"%s\"\n", cfg.Log.Format))
 
-	return os.WriteFile(path, []byte(b.String()), 0644)
+	return os.WriteFile(path, []byte(b.String()), 0o644)
 }

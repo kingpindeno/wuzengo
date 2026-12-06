@@ -1,4 +1,4 @@
-.PHONY: build test lint run clean dev tidy
+.PHONY: build test lint run clean dev tidy release
 
 build:
 	CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/c2server ./cmd/c2server
@@ -29,3 +29,6 @@ tidy:
 
 clean:
 	rm -rf bin data/badger
+
+release:
+	goreleaser release --clean

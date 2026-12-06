@@ -8,19 +8,17 @@ import (
 
 // Metrics holds the Prometheus metrics for the C2 server.
 type Metrics struct {
-	DevicesTotal       *prometheus.GaugeVec
-	CommandsTotal      *prometheus.CounterVec
-	CommandsDelivered  *prometheus.CounterVec
-	CommandsPending    *prometheus.GaugeVec
-	HTTPRequestsTotal  *prometheus.CounterVec
+	DevicesTotal        *prometheus.GaugeVec
+	CommandsTotal       *prometheus.CounterVec
+	CommandsDelivered   *prometheus.CounterVec
+	CommandsPending     *prometheus.GaugeVec
+	HTTPRequestsTotal   *prometheus.CounterVec
 	HTTPRequestDuration *prometheus.HistogramVec
-	WSConnections      *prometheus.GaugeVec
+	WSConnections       *prometheus.GaugeVec
 }
 
-var (
-	// Global metrics instance
-	globalMetrics *Metrics
-)
+// Global metrics instance
+var globalMetrics *Metrics
 
 // Init initializes Prometheus metrics.
 func Init() {

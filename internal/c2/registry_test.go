@@ -96,15 +96,15 @@ func TestRegistry_CommandQueue(t *testing.T) {
 
 	// Create a device first
 	device := &models.Device{
-		UUID:     "device-for-cmd",
-		ThreadID: 999,
+		UUID:       "device-for-cmd",
+		ThreadID:   999,
 		DeviceName: "Cmd Device",
-		Brand:    "Test",
-		Model:    "Test",
-		SDKInt:   30,
-		Status:   "online",
-		Issued:   time.Now().Unix(),
-		LastSeen: time.Now().Unix(),
+		Brand:      "Test",
+		Model:      "Test",
+		SDKInt:     30,
+		Status:     "online",
+		Issued:     time.Now().Unix(),
+		LastSeen:   time.Now().Unix(),
 	}
 	require.NoError(t, r.CreateDevice(ctx, device))
 

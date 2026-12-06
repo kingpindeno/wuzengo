@@ -75,7 +75,7 @@ log:
   level: "info"
   format: "json"
 `
-		if err := os.WriteFile(configPath, []byte(configYAML), 0644); err != nil {
+		if err := os.WriteFile(configPath, []byte(configYAML), 0o644); err != nil {
 			t.Fatalf("Write config failed: %v", err)
 		}
 

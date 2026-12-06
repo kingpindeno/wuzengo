@@ -128,7 +128,7 @@ func (m *mockRegistry) GetCreatedCommands() []*models.Command {
 func TestTelegramBot_KeyboardMapping(t *testing.T) {
 	// Test cases: button text -> expected CommandType
 	testCases := []struct {
-		buttonText     string
+		buttonText      string
 		expectedCmdType models.CommandType
 	}{
 		{"🚀 Open Extended Control Panel", models.CmdUnknown}, // Not a direct command, handled specially

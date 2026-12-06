@@ -134,7 +134,7 @@ func TestDashboardTemplateRenderingEmpty(t *testing.T) {
 
 func TestFormatTime(t *testing.T) {
 	tests := []struct {
-		input    int64
+		input int64
 		// Just verify it doesn't return "Never" for non-zero timestamps
 		notNever bool
 	}{

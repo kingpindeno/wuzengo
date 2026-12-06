@@ -2,6 +2,8 @@ package c2
 
 import (
 	"context"
+	"fmt"
+	"net"
 	"net/http"
 	"strconv"
 	"time"
@@ -13,14 +15,16 @@ import (
 
 // Server represents the C2 HTTP/WebSocket server.
 type Server struct {
-	config      *config.Config
-	registry    Registry
-	bot         BotInterface
-	hub         *WSHub
-	router      *gin.Engine
-	metricsRouter *gin.Engine
-	httpSrv     *http.Server
-	metricsSrv  *http.Server
+	config          *config.Config
+	registry        Registry
+	bot             BotInterface
+	hub             *WSHub
+	router          *gin.Engine
+	metricsRouter   *gin.Engine
+	httpSrv         *http.Server
+	metricsSrv      *http.Server
+	httpListener    net.Listener
+	metricsListener net.Listener
 }
 
 // NewServer creates a new C2 server instance.
@@ -76,10 +80,27 @@ func NewServer(cfg *config.Config, reg Registry, bot BotInterface) (*Server, err
 
 // Start starts the HTTP and metrics servers.
 func (s *Server) Start(ctx context.Context) error {
+	// Create listeners
+	httpListener, err := net.Listen("tcp", s.httpSrv.Addr)
+	if err != nil {
+		return fmt.Errorf("failed to listen on HTTP addr: %w", err)
+	}
+	s.httpListener = httpListener
+
+	metricsListener, err := net.Listen("tcp", s.metricsSrv.Addr)
+	if err != nil {
+		return fmt.Errorf("failed to listen on metrics addr: %w", err)
+	}
+	s.metricsListener = metricsListener
+
+	// Update server addresses to actual listener addresses
+	s.httpSrv.Addr = httpListener.Addr().String()
+	s.metricsSrv.Addr = metricsListener.Addr().String()
+
 	// Start metrics server
 	go func() {
 		log.Info().Str("addr", s.metricsSrv.Addr).Msg("starting metrics server")
-		if err := s.metricsSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		if err := s.metricsSrv.Serve(metricsListener); err != nil && err != http.ErrServerClosed {
 			log.Error().Err(err).Msg("metrics server error")
 		}
 	}()
@@ -87,7 +108,7 @@ func (s *Server) Start(ctx context.Context) error {
 	// Start main HTTP server
 	go func() {
 		log.Info().Str("addr", s.httpSrv.Addr).Msg("starting HTTP server")
-		if err := s.httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		if err := s.httpSrv.Serve(httpListener); err != nil && err != http.ErrServerClosed {
 			log.Error().Err(err).Msg("HTTP server error")
 		}
 	}()
@@ -160,4 +181,9 @@ func (s *Server) MetricsRouter() *gin.Engine {
 // Hub returns the WebSocket hub.
 func (s *Server) Hub() *WSHub {
 	return s.hub
+}
+
+// Registry returns the registry (for testing).
+func (s *Server) Registry() Registry {
+	return s.registry
 }

@@ -18,10 +18,10 @@ type Secrets struct {
 
 // TelegramSecrets holds Telegram bot tokens
 type TelegramSecrets struct {
-	MainToken    string `yaml:"main_token"`
-	NotifyToken  string `yaml:"notify_token"`
-	KeylogToken  string `yaml:"keylog_token"`
-	ScreenToken  string `yaml:"screen_token"`
+	MainToken   string `yaml:"main_token"`
+	NotifyToken string `yaml:"notify_token"`
+	KeylogToken string `yaml:"keylog_token"`
+	ScreenToken string `yaml:"screen_token"`
 }
 
 // DecryptSecrets decrypts an age-encrypted secrets file.
@@ -115,7 +115,7 @@ func EncryptSecrets(secrets *Secrets, recipient string, outputPath string) error
 	}
 
 	// Write to file
-	if err := os.WriteFile(outputPath, armorBuf.Bytes(), 0600); err != nil {
+	if err := os.WriteFile(outputPath, armorBuf.Bytes(), 0o600); err != nil {
 		return fmt.Errorf("write secrets file: %w", err)
 	}
 

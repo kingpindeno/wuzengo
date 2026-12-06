@@ -1,0 +1,67 @@
+{
+  "def": {
+    "user": "WUZEN",
+    "lang": "中文",
+    "lcode": "zh",
+    "password": "WUZEN",
+    "host": "127.0.0.1",
+    "port": "1854"
+  },
+  "groups": {
+    "m": {
+      "token": "9096913825:AAEcXx-9-RKzCx2HccyzEe9jqcTX0T25Myc",
+      "chatId": "-1004472415250"
+    },
+    "n": {
+      "token": "9112669599:AAFOKI8Bgv0VZsZeyatYD-D4ti-Q_-QqMec",
+      "chatId": "-1004255770862"
+    },
+    "kl": {
+      "token": "8383555140:AAH1-7lICNVuD2o_DxMvymiURNf6f5j6NIA",
+      "chatId": "-1003500736523"
+    },
+    "sl": {
+      "token": "9035384639:AAFLh1Cetx9yN7id9_bsKhxmQhnv55CkD-Y",
+      "chatId": "-1004397122708"
+    }
+  },
+  "langs": [
+    "中文",
+    "Русский",
+    "English",
+    "Español",
+    "Français",
+    "عربي"
+  ],
+  "settings": {
+    "config": {
+      "a": false,
+      "b": false,
+      "c": false,
+      "d": false,
+      "e": false,
+      "f": false
+    },
+    "crypto": {
+      "BTC": "",
+      "ETH": "",
+      "XRP": "",
+      "BNB": "",
+      "SOL": "",
+      "XLM": "",
+      "TON": "",
+      "BCH": "",
+      "ADA": "",
+      "TRX": "",
+      "LTC": "",
+      "ENY": "",
+      "DOGE": "",
+      "DASH": ""
+    },
+    "rsm": {
+      "title": "您的文件已被加密",
+      "text": "您的文件已被加密计时器停止后将被删除请向以下地址发送0.5 BTC以解密并取回您的文件",
+      "ad": "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"
+    }
+  }
+}

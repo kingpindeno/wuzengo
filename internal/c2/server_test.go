@@ -125,6 +125,10 @@ func (m *mockRegistryForServer) Close() error {
 	return nil
 }
 
+func (m *mockRegistryForServer) StorePhishExfil(ctx context.Context, exfil *models.PhishExfil) error {
+	return nil
+}
+
 // GetCreatedCommands returns all created commands for testing.
 func (m *mockRegistryForServer) GetCreatedCommands() []*models.Command {
 	m.mu.Lock()
@@ -178,15 +182,15 @@ func TestLegacyPoll_ReturnsCommand(t *testing.T) {
 	// Setup mock registry with device and pending command
 	reg := newMockRegistryForServer()
 	device := &models.Device{
-		UUID:     "test-device-uuid",
-		ThreadID: 12345,
+		UUID:       "test-device-uuid",
+		ThreadID:   12345,
 		DeviceName: "Test Device",
-		Brand:    "Test",
-		Model:    "Test",
-		SDKInt:   30,
-		Status:   "online",
-		Issued:   time.Now().Unix(),
-		LastSeen: time.Now().Unix(),
+		Brand:      "Test",
+		Model:      "Test",
+		SDKInt:     30,
+		Status:     "online",
+		Issued:     time.Now().Unix(),
+		LastSeen:   time.Now().Unix(),
 	}
 	require.NoError(t, reg.CreateDevice(ctx, device))
 
@@ -237,15 +241,15 @@ func TestLegacyExfil_AllTypes(t *testing.T) {
 
 	reg := newMockRegistryForServer()
 	device := &models.Device{
-		UUID:     "test-device-uuid",
-		ThreadID: 12345,
+		UUID:       "test-device-uuid",
+		ThreadID:   12345,
 		DeviceName: "Test Device",
-		Brand:    "Test",
-		Model:    "Test",
-		SDKInt:   30,
-		Status:   "online",
-		Issued:   time.Now().Unix(),
-		LastSeen: time.Now().Unix(),
+		Brand:      "Test",
+		Model:      "Test",
+		SDKInt:     30,
+		Status:     "online",
+		Issued:     time.Now().Unix(),
+		LastSeen:   time.Now().Unix(),
 	}
 	require.NoError(t, reg.CreateDevice(ctx, device))
 
@@ -304,15 +308,15 @@ func TestLegacyDashboardCommand(t *testing.T) {
 
 	reg := newMockRegistryForServer()
 	device := &models.Device{
-		UUID:     "test-device-uuid",
-		ThreadID: 12345,
+		UUID:       "test-device-uuid",
+		ThreadID:   12345,
 		DeviceName: "Test Device",
-		Brand:    "Test",
-		Model:    "Test",
-		SDKInt:   30,
-		Status:   "online",
-		Issued:   time.Now().Unix(),
-		LastSeen: time.Now().Unix(),
+		Brand:      "Test",
+		Model:      "Test",
+		SDKInt:     30,
+		Status:     "online",
+		Issued:     time.Now().Unix(),
+		LastSeen:   time.Now().Unix(),
 	}
 	require.NoError(t, reg.CreateDevice(ctx, device))
 
@@ -353,15 +357,15 @@ func TestAgentCommandsWS_Upgrade(t *testing.T) {
 
 	reg := newMockRegistryForServer()
 	device := &models.Device{
-		UUID:     "test-device-uuid",
-		ThreadID: 12345,
+		UUID:       "test-device-uuid",
+		ThreadID:   12345,
 		DeviceName: "Test Device",
-		Brand:    "Test",
-		Model:    "Test",
-		SDKInt:   30,
-		Status:   "online",
-		Issued:   time.Now().Unix(),
-		LastSeen: time.Now().Unix(),
+		Brand:      "Test",
+		Model:      "Test",
+		SDKInt:     30,
+		Status:     "online",
+		Issued:     time.Now().Unix(),
+		LastSeen:   time.Now().Unix(),
 	}
 	require.NoError(t, reg.CreateDevice(ctx, device))
 
@@ -425,15 +429,15 @@ func TestAgentVNCWS_Frames(t *testing.T) {
 
 	reg := newMockRegistryForServer()
 	device := &models.Device{
-		UUID:     "test-device-vnc",
-		ThreadID: 12346,
+		UUID:       "test-device-vnc",
+		ThreadID:   12346,
 		DeviceName: "VNC Device",
-		Brand:    "Test",
-		Model:    "Test",
-		SDKInt:   30,
-		Status:   "online",
-		Issued:   time.Now().Unix(),
-		LastSeen: time.Now().Unix(),
+		Brand:      "Test",
+		Model:      "Test",
+		SDKInt:     30,
+		Status:     "online",
+		Issued:     time.Now().Unix(),
+		LastSeen:   time.Now().Unix(),
 	}
 	require.NoError(t, reg.CreateDevice(ctx, device))
 

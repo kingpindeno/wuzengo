@@ -8,8 +8,8 @@ import (
 	"syscall"
 	"time"
 
-	"wuzengo/internal/config"
 	"wuzengo/internal/c2"
+	"wuzengo/internal/config"
 	"wuzengo/pkg/telemetry"
 
 	"github.com/rs/zerolog"
