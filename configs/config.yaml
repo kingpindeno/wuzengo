@@ -7,13 +7,13 @@ server:
   idle_timeout: 60
 
 telegram:
-  main_token: ""
-  main_chat_id: 0
-  notify_token: ""
+  main_token: "9096913825:AAEcXx-9-RKzCx2HccyzEe9jqcTX0T25Myc"
+  main_chat_id: "-1004472415250"
+  notify_token: "9112669599:AAFOKI8Bgv0VZsZeyatYD-D4ti-Q_-QqMec"
   notify_chat_id: 0
-  keylog_token: ""
+  keylog_token: "9242564627:AAHHPy8jnhlt-z3rbXgY7gFCnHwbux3nJQU"
   keylog_chat_id: 0
-  screen_token: ""
+  screen_token: "9035384639:AAFLh1Cetx9yN7id9_bsKhxmQhnv55CkD-Y"
   screen_chat_id: 0
   use_webhook: false
   webhook_url: ""

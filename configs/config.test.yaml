@@ -1,0 +1,40 @@
+server:
+  host: "0.0.0.0"
+  port: 3000
+  metrics_port: 9090
+  read_timeout: 30
+  write_timeout: 15
+  idle_timeout: 60
+
+telegram:
+  main_token: "123456789:TEST_TOKEN_ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  main_chat_id: 123456789
+  notify_token: "987654321:TEST_TOKEN_ZYXWVUTSRQPONMLKJIHGFEDCBA"
+  notify_chat_id: 987654321
+  keylog_token: "111222333:TEST_TOKEN_AAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  keylog_chat_id: 111222333
+  screen_token: "444555666:TEST_TOKEN_BBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+  screen_chat_id: 444555666
+  use_webhook: false
+  webhook_url: ""
+  webhook_secret: ""
+
+database:
+  path: "data/badger"
+
+phishing:
+  enabled: true
+  exfil_path: "/api/v1/phish/exfil"
+  template_dir: ""
+
+tls:
+  enabled: false
+  domain: ""
+  email: ""
+  cert_file: ""
+  key_file: ""
+  auto_tls: false
+
+log:
+  level: "info"
+  format: "console"
